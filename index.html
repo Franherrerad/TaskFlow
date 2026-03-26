@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Gestión de Tareas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Notificación flotante -->
+  <div id="notificacion"></div>
+
+  <!-- Encabezado -->
+  <h1>TaskFlow</h1>
+  <p class="subtitle">Gestión de tareas</p>
+
+  <!-- Estadísticas -->
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-num" id="statTotal">0</div>
+      <div class="stat-label">Total</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num amarillo" id="statPendientes">0</div>
+      <div class="stat-label">Pendientes</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num verde" id="statCompletadas">0</div>
+      <div class="stat-label">Completadas</div>
+    </div>
+  </div>
+
+  <!-- Formulario para agregar tareas -->
+  <div class="form-card">
+    <div class="form-row">
+      <input type="text" id="inputTarea" placeholder="Escribe una nueva tarea..." />
+      <input type="date" id="inputFecha" />
+      <button id="btnAgregar">+ Agregar</button>
+    </div>
+    <div id="preview"></div>
+  </div>
+
+  <!-- Botón carga desde API -->
+  <button id="btnAPI"> Cargar tareas de ejemplo desde API</button>
+
+  <!-- Banner resultado API -->
+  <div id="apiBanner"></div>
+
+  <!-- Filtros -->
+  <div class="filtros">
+    <button class="activo" data-filtro="todas">Todas</button>
+    <button data-filtro="pendiente">Pendientes</button>
+    <button data-filtro="completada">Completadas</button>
+  </div>
+
+  <!-- Indicador de carga -->
+  <div id="cargando"> Agregando tarea...</div>
+
+  <!-- Lista de tareas -->
+  <ul id="listaTareas"></ul>
+
+  <!-- Mensaje vacío -->
+  <div id="vacioMsg">No hay tareas aquí todavía.</div>
+
+  <!-- Scripts: primero las clases, después la lógica principal -->
+  <script src="js/Tarea.js"></script>
+  <script src="js/GestorTareas.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
